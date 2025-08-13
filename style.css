@@ -1,0 +1,405 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700&family=Noto+Sans+JP:wght@300;400;500&display=swap');
+
+body {
+    font-family: 'Noto Serif JP', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #2c1810 0%, #4a2c1a 50%, #6b3e2a 100%);
+    background-image: 
+        radial-gradient(circle at 25% 25%, rgba(139, 69, 19, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(160, 82, 45, 0.1) 0%, transparent 50%);
+    margin: 0;
+    color: #2c1810;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Traditional Japanese paper texture overlay */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(45deg, transparent 40%, rgba(139, 69, 19, 0.02) 50%, transparent 60%),
+        linear-gradient(-45deg, transparent 40%, rgba(160, 82, 45, 0.02) 50%, transparent 60%);
+    background-size: 20px 20px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.quiz-container {
+    background: linear-gradient(145deg, #f8f6f0 0%, #ede8dc 100%);
+    padding: 3rem 2.5rem;
+    border-radius: 0;
+    box-shadow: 
+        0 8px 32px rgba(44, 24, 16, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        0 0 0 3px #8b4513,
+        0 0 0 6px #cd853f;
+    width: 600px;
+    max-width: 90vw;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    border: 2px solid #d4af37;
+}
+
+/* Traditional Japanese corner decorations */
+.quiz-container::before,
+.quiz-container::after {
+    content: '◆';
+    position: absolute;
+    font-size: 1.5rem;
+    color: #cd853f;
+    font-weight: bold;
+}
+
+.quiz-container::before {
+    top: 15px;
+    left: 15px;
+}
+
+.quiz-container::after {
+    bottom: 15px;
+    right: 15px;
+}
+
+h1, h2 {
+    font-family: 'Noto Serif JP', serif;
+    color: #8b4513;
+    margin-bottom: 1.5rem;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    border-bottom: 3px solid #cd853f;
+    padding-bottom: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+h1::after {
+    content: '江戸時代';
+    display: block;
+    font-size: 0.6rem;
+    color: #a0522d;
+    margin-top: 0.5rem;
+    letter-spacing: 0.3rem;
+    font-weight: 300;
+}
+
+.question {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    color: #2c1810;
+    background: rgba(205, 133, 63, 0.1);
+    padding: 1.5rem;
+    border-left: 4px solid #cd853f;
+    border-radius: 0 8px 8px 0;
+}
+
+.options {
+    margin: 2rem 0;
+}
+
+.options button {
+    display: block;
+    width: 100%;
+    padding: 1.2rem 1.5rem;
+    margin: 0.8rem 0;
+    border: 2px solid #cd853f;
+    background: linear-gradient(145deg, #f5f5dc 0%, #f0e68c 100%);
+    cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 1rem;
+    color: #2c1810;
+    transition: all 0.3s ease;
+    position: relative;
+    border-radius: 0;
+}
+
+.options button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    width: 8px;
+    height: 8px;
+    background: #cd853f;
+    transform: translateY(-50%) rotate(45deg);
+    transition: all 0.3s ease;
+}
+
+.options button:hover {
+    background: linear-gradient(145deg, #daa520 0%, #ffd700 100%);
+    transform: translateX(5px);
+    box-shadow: 
+        -5px 5px 15px rgba(44, 24, 16, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    border-color: #b8860b;
+}
+
+.options button:hover::before {
+    background: #8b4513;
+    transform: translateY(-50%) rotate(45deg) scale(1.2);
+}
+
+.options button.correct {
+    background: linear-gradient(145deg, #90ee90 0%, #98fb98 100%);
+    border-color: #228b22;
+    color: #006400;
+}
+
+.options button.incorrect {
+    background: linear-gradient(145deg, #f08080 0%, #ffb6c1 100%);
+    border-color: #dc143c;
+    color: #8b0000;
+}
+
+.options button:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.progress-container {
+    width: 100%;
+    background: linear-gradient(145deg, #d2b48c 0%, #deb887 100%);
+    border: 2px solid #cd853f;
+    border-radius: 0;
+    margin-bottom: 2rem;
+    height: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #cd853f 0%, #daa520 50%, #ffd700 100%);
+    transition: width 0.5s ease-in-out;
+    position: relative;
+    border-radius: 0;
+}
+
+.progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 4px,
+        rgba(255, 255, 255, 0.2) 4px,
+        rgba(255, 255, 255, 0.2) 8px
+    );
+}
+
+.score, .question-counter {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 1.1rem;
+    color: #8b4513;
+    margin: 1rem 0;
+    padding: 0.8rem 1.2rem;
+    background: rgba(205, 133, 63, 0.1);
+    border: 1px solid #cd853f;
+    border-radius: 0;
+    display: inline-block;
+}
+
+/* Navigation buttons */
+.nav-buttons {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.nav-button, .start-button, .restart-button {
+    padding: 1rem 2rem;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    background: linear-gradient(145deg, #cd853f 0%, #daa520 100%);
+    color: #602121;
+    border: 2px solid #8b4513;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+    border-radius: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-button::before, .start-button::before, .restart-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    transition: all 0.4s ease;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.nav-button:hover::before, .start-button:hover::before, .restart-button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.nav-button:hover, .start-button:hover, .restart-button:hover {
+    background: linear-gradient(145deg, #daa520 0%, #ffd700 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(44, 24, 16, 0.3);
+}
+
+.nav-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Final score display */
+.final-score {
+    background: linear-gradient(145deg, #f8f6f0 0%, #fff8dc 100%);
+    padding: 2rem;
+    border: 3px solid #cd853f;
+    margin: 2rem 0;
+    position: relative;
+}
+
+.final-score::before {
+    content: '結果';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #f8f6f0;
+    padding: 0 1rem;
+    font-size: 1.2rem;
+    color: #8b4513;
+    font-weight: bold;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .quiz-container {
+        width: 95vw;
+        padding: 2rem 1.5rem;
+    }
+    
+    h1 {
+        font-size: 1.6rem;
+    }
+    
+    .question {
+        font-size: 1.1rem;
+        padding: 1.2rem;
+    }
+    
+    .options button {
+        padding: 1rem;
+        font-size: 0.95rem;
+    }
+    
+    .nav-buttons {
+        flex-direction: column;
+    }
+    
+    .nav-button, .start-button, .restart-button {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Subtle animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.quiz-container {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.question, .options button {
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* Traditional Japanese scroll-like border effect */
+.quiz-container {
+    background-image: 
+        linear-gradient(145deg, #f8f6f0 0%, #ede8dc 100%),
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 98px,
+            rgba(205, 133, 63, 0.1) 100px
+        );
+}
+
+
+
+/* Edo Japanese style buttons */
+.nav-button, .start-button, .restart-button {
+    padding: 1rem 2.5rem;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background: linear-gradient(145deg, #3b2d2f 0%, #1a0f0d 100%); /* lacquer black */
+    color: #f5e1a4; /* gold-like text */
+    border: 3px solid #d4af37; /* rich gold border */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.15rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        inset 0 0 6px rgba(255, 255, 255, 0.1),
+        0 4px 12px rgba(0,0,0,0.5);
+    background-image: 
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 2px, transparent 2px, transparent 6px);
+}
+
+/* Brushstroke edge effect */
+.nav-button::after, .start-button::after, .restart-button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(212,175,55,0.5);
+    pointer-events: none;
+    mask-image: radial-gradient(circle at 0 0, black 98%, transparent 100%);
+}
+
+/* Hover: warm vermillion + gold shine with sakura pattern */
+.nav-button:hover, .start-button:hover, .restart-button:hover {
+    background: linear-gradient(145deg, #b03a2e 0%, #d35400 100%); /* vermillion lacquer */
+    color: #fff9e6;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    background-image:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 2px, transparent 2px, transparent 6px),
+        url('https://upload.wikimedia.org/wikipedia/commons/7/74/Cherry_blossom_pattern.svg');
+    background-size: auto, 60px;
+    background-repeat: repeat;
+}
+
+/* Click/Active: pressed lacquer look */
+.nav-button:active, .start-button:active, .restart-button:active {
+    transform: translateY(0);
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.6);
+}
+
+

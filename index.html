@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edo Period Japan Quiz - 江戸時代クイズ</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+    <meta name="description" content="Test your knowledge of Japan's Edo Period (1603-1868) with this comprehensive quiz covering culture, politics, society, and daily life.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏯</text></svg>">
+</head>
+<body>
+    <!-- Background decorative elements -->
+    <div class="background-decoration">
+        <div class="cherry-blossom" style="top: 10%; left: 5%; animation-delay: 0s;"></div>
+        <div class="cherry-blossom" style="top: 20%; right: 10%; animation-delay: 2s;"></div>
+        <div class="cherry-blossom" style="bottom: 15%; left: 15%; animation-delay: 4s;"></div>
+        <div class="cherry-blossom" style="bottom: 25%; right: 8%; animation-delay: 6s;"></div>
+    </div>
+
+    <div class="quiz-container">
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="screen">
+            <h1>Edo Period Japan Quiz</h1>
+            <div class="welcome-content">
+                <div class="period-info">
+                    <h3>江戸時代 (1603-1868)</h3>
+                    <p>Test your knowledge of Japan's most peaceful and culturally rich period. From the Tokugawa shogunate to ukiyo-e art, from samurai culture to merchant society.</p>
+                </div>
+                
+                <div class="quiz-options">
+                    <div class="difficulty-selection">
+                        <button class="difficulty-btn" data-mode="master" data-questions="100">
+                            <span class="mode-title">Master Challenge</span>
+                            <span class="mode-desc">All 100 Questions • Expert Level</span>
+                        </button>
+                    </div>
+                </div>
+            
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen" style="display: none;">
+            <!-- Header with stats -->
+            <div class="quiz-header">
+                <div class="quiz-title">
+                    <h1>Edo Period Quiz</h1>
+                    <div class="quiz-mode" id="current-mode">Practice Mode</div>
+                </div>
+                
+                <div class="quiz-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Question</span>
+                        <span class="stat-value" id="question-counter">1 / 20</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Score</span>
+                        <span class="stat-value" id="current-score">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Accuracy</span>
+                        <span class="stat-value" id="accuracy">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+                <div class="progress-text" id="progress-text">0% Complete</div>
+            </div>
+
+            <!-- Question Content -->
+            <div class="question-container">
+                <div class="question-header">
+                    <span class="question-category" id="question-category">Culture & Arts</span>
+                    <span class="question-difficulty" id="question-difficulty">★★☆</span>
+                </div>
+                <h2 class="question-text" id="question-text">Question goes here...</h2>
+            </div>
+
+            <!-- Answer Options -->
+            <div id="options-container" class="options">
+                <!-- Options will be dynamically generated -->
+            </div>
+
+            <!-- Navigation and Hints -->
+            <div class="question-footer">
+                <button id="hint-btn" class="hint-button" style="display: none;">
+                    💡 Show Hint
+                </button>
+                <div class="hint-text" id="hint-text" style="display: none;"></div>
+                
+                <div class="nav-buttons">
+                    <button id="prev-btn" class="nav-button" disabled>← Previous</button>
+            
+                    <button id="next-btn" class="nav-button" disabled>Next →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen" style="display: none;">
+            <div class="results-header">
+                <h1>Quiz Complete!</h1>
+                <div class="completion-badge" id="completion-badge">
+                    <div class="badge-icon">🏆</div>
+                    <div class="badge-text">Well Done!</div>
+                </div>
+            </div>
+
+            <!-- Score Summary -->
+            <div class="score-summary">
+                <div class="final-score" id="final-score-display">
+                    <span class="score-number">0</span>
+                    <span class="score-total">/ 20</span>
+                </div>
+                <div class="score-percentage" id="score-percentage">0%</div>
+                <div class="performance-level" id="performance-level">Beginner Scholar</div>
+            </div>
+
+            <!-- Category Breakdown -->
+            <div class="category-breakdown">
+                <h3>Performance by Category</h3>
+                <div id="category-results">
+                    <!-- Categories will be dynamically generated -->
+                </div>
+            </div>
+
+            <!-- Detailed Statistics -->
+            <div class="detailed-stats">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="correct-answers">0</div>
+                        <div class="stat-label">Correct</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="incorrect-answers">0</div>
+                        <div class="stat-label">Incorrect</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="bookmarked-count">0</div>
+                        <div class="stat-label">Bookmarked</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="time-taken">0:00</div>
+                        <div class="stat-label">Time</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review Options -->
+            <div class="review-section">
+                <h3>Review Your Performance</h3>
+                <div class="review-buttons">
+                    <button id="review-wrong-btn" class="review-button">
+                        <span>Review Incorrect Answers</span>
+                        <small id="wrong-count">0 questions</small>
+                    </button>
+                    <button id="review-bookmarked-btn" class="review-button">
+                        <span>Review Bookmarked Questions</span>
+                        <small id="bookmarked-review-count">0 questions</small>
+                    </button>
+                    <button id="review-all-btn" class="review-button">
+                        <span>Review All Questions</span>
+                        <small>Complete overview</small>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button id="restart-btn" class="primary-button">🔄 Try Again</button>
+                <button id="new-quiz-btn" class="secondary-button">🆕 New Quiz</button>
+                <button id="share-btn" class="secondary-button">📤 Share Results</button>
+            </div>
+
+            <!-- Achievement Display -->
+            <div class="achievements" id="achievements" style="display: none;">
+                <h4>Achievements Unlocked!</h4>
+                <div class="achievement-list" id="achievement-list">
+                    <!-- Achievements will be dynamically added -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Review Screen -->
+        <div id="review-screen" class="screen" style="display: none;">
+            <div class="review-header">
+                <h2 id="review-title">Question Review</h2>
+                <button id="close-review-btn" class="close-button">✕</button>
+            </div>
+            
+            <div class="review-content">
+                <div class="review-navigation">
+                    <button id="review-prev-btn" class="nav-button">← Previous</button>
+                    <span id="review-counter">1 / 10</span>
+                    <button id="review-next-btn" class="nav-button">Next →</button>
+                </div>
+
+                <div class="review-question-card">
+                    <div class="review-question-header">
+                        <span id="review-question-category">Category</span>
+                        <span id="review-question-status" class="status-badge">Incorrect</span>
+                    </div>
+                    <h3 id="review-question-text">Question text here...</h3>
+                    
+                    <div class="review-answers">
+                        <div class="answer-comparison">
+                            <div class="your-answer">
+                                <h4>Your Answer:</h4>
+                                <div id="review-your-answer" class="answer-display incorrect">Answer A</div>
+                            </div>
+                            <div class="correct-answer">
+                                <h4>Correct Answer:</h4>
+                                <div id="review-correct-answer" class="answer-display correct">Answer B</div>
+                            </div>
+                        </div>
+                        
+                        <div class="answer-explanation" id="review-explanation" style="display: none;">
+                            <h4>Explanation:</h4>
+                            <p>Detailed explanation of the correct answer...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Screen -->
+        <div id="pause-screen" class="screen overlay-screen" style="display: none;">
+            <div class="pause-content">
+                <h2>Quiz Paused</h2>
+                <p>Take your time to review Japanese history!</p>
+                <div class="pause-buttons">
+                    <button id="resume-btn" class="primary-button">▶️ Resume Quiz</button>
+                    <button id="restart-pause-btn" class="secondary-button">🔄 Restart</button>
+                    <button id="exit-pause-btn" class="secondary-button">🚪 Exit to Menu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio elements for sound effects -->
+    <audio id="correct-sound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmEYBSF+zPLZgjEID2m98OOYSg0PVqzn77BdGAg+ltryxnkpBSl+zPLZgzEHBij..." type="audio/wav">
+    </audio>
+    <audio id="incorrect-sound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRv4CAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YdoCAAC4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uA==" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+
+    <!-- Performance optimization -->
+    <script>
+        // Preload critical resources
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'script';
+        link.href = 'script.js';
+        document.head.appendChild(link);
+    </script>
+</body>
+</html>
